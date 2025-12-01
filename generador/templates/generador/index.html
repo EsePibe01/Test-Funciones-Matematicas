@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Generador de Ejercicios</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #1e293b, #0f172a);
+            color: #e5e7eb;
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 20px;
+        }
+
+        .container {
+            background: #020617;
+            max-width: 850px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 20px 40px rgba(0,0,0,.6);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #38bdf8;
+        }
+
+        form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        form p {
+            margin: 0;
+        }
+
+        label {
+            font-size: 0.9rem;
+            margin-bottom: 4px;
+            display: block;
+            color: #cbd5f5;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            background: #0f172a;
+            color: #e5e7eb;
+            outline: none;
+        }
+
+        input[type="checkbox"] {
+            transform: scale(1.2);
+            margin-right: 6px;
+        }
+
+        button {
+            grid-column: 1 / -1;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #38bdf8;
+            color: #020617;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        button:hover {
+            background: #0ea5e9;
+            transform: translateY(-1px);
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: #1e293b;
+            margin: 30px 0;
+        }
+
+        .ejercicio {
+            background: #020617;
+            border-left: 5px solid #38bdf8;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            transition: 0.2s;
+        }
+
+        .ejercicio:hover {
+            background: #020617;
+            transform: translateX(4px);
+        }
+
+        .ejercicio-num {
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        .resultado {
+            margin-top: 8px;
+            padding: 10px;
+            background: #0f172a;
+            border-radius: 8px;
+            color: #22c55e;
+            font-weight: bold;
+        }
+
+        .vacio {
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            font-size: 0.85rem;
+            color: #64748b;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>📐 Generador de Ejercicios Matemáticos</h1>
+
+    <form method="get">
+        {{ form.as_p }}
+        <button type="submit">Generar ejercicios</button>
+    </form>
+
+    <hr>
+
+    {% for e in ejercicios %}
+        <div class="ejercicio">
+            <div class="ejercicio-num">
+                Ejercicio {{ forloop.counter }} – {{ e.tipo }}
+            </div>
+            <p>{{ e.enunciado }}</p>
+
+            {% if mostrar %}
+                <div class="resultado">
+                    ✅ Resultado: {{ e.resultado }}
+                </div>
+            {% endif %}
+        </div>
+    {% empty %}
+        <p class="vacio">No hay ejercicios generados aún.</p>
+    {% endfor %}
+
+    <footer>
+        Proyecto Django · Generador Matemático
+    </footer>
+</div>
+
+</body>
+</html>
